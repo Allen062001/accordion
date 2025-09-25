@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Accordion</title>
+    <style>
+      body {
+        font-family: "Arial", sans-serif;
+        line-height: 1.6;
+        color: #333;
+        margin: 0;
+        padding: 20px;
+        background-color: #f5f5f5;
+      }
+
+      .accordion-container {
+        max-width: 600px;
+        margin: 0 auto;
+        position: relative;
+      }
+
+      /* Expand All button */
+  
+.expand-btn {
+  display: block;
+  margin-left: auto;   
+  padding: 8px 15px;
+  border: none;
+  background-color: #0066cc;
+  color: white;
+  font-weight: bold;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+      .expand-btn:hover {
+        background-color: #004c99;
+      }
+
+      .accordion {
+        border-radius: 8px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        background-color: #fff;
+        overflow: hidden;
+      }
+
+      .accordion-item {
+        border-bottom: 1px solid #eaeaea;
+      }
+
+      .accordion-item:last-child {
+        border-bottom: none;
+      }
+
+      .accordion-header {
+        padding: 15px 20px;
+        background-color: #ffffff;
+        cursor: pointer;
+        font-weight: 600;
+        position: relative;
+        transition: background-color 0.3s ease;
+      }
+
+      .accordion-header:hover {
+        background-color: #f9f9f9;
+      }
+
+      .accordion-header::after {
+        content: "+";
+        position: absolute;
+        right: 20px;
+        font-size: 18px;
+        font-weight: 700;
+        transition: transform 0.3s ease;
+      }
+
+      .accordion-item.active .accordion-header::after {
+        content: "−";
+      }
+
+      .accordion-content {
+        padding: 0 20px;
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s ease;
+        background-color: #ffffff;
+      }
+
+      .accordion-item.active .accordion-header {
+        background-color: #f0f7ff;
+        color: #0066cc;
+      }
+
+      .accordion-content p {
+        margin: 15px 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="accordion-container">
+      <!-- Button -->
+      <button class="expand-btn">Expand All</button>
+
+      <!-- Accordion -->
+      <div class="accordion">
+        <div class="accordion-item">
+          <div class="accordion-header">Section 1</div>
+          <div class="accordion-content">
+            <p>This is the content for section 1. It can contain any HTML elements.</p>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <div class="accordion-header">Section 2</div>
+          <div class="accordion-content">
+            <p>This is the content for section 2. It can contain any HTML elements.</p>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <div class="accordion-header">Section 3</div>
+          <div class="accordion-content">
+            <p>This is the content for section 3. It can contain any HTML elements.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+<script>
+  const headers = document.querySelectorAll(".accordion-header");
+  const expandBtn = document.querySelector(".expand-btn");
+
+  let allExpanded = false;
+
+  function updateButtonText() {
+    const items = document.querySelectorAll(".accordion-item");
+    const opened = document.querySelectorAll(".accordion-item.active").length;
+
+    if (opened === items.length) {
+      expandBtn.textContent = "Collapse All";
+      allExpanded = true;
+    } else if (opened === 0) {
+      expandBtn.textContent = "Expand All";
+      allExpanded = false;
+    } else {
+      // If some are open but not all, keep button as "Collapse All"
+      expandBtn.textContent = "Collapse All";
+      allExpanded = false;
+    }
+  }
+
+  // Allow multiple items open individually
+  headers.forEach((header) => {
+    header.addEventListener("click", () => {
+      const item = header.parentElement;
+      const content = header.nextElementSibling;
+
+      item.classList.toggle("active");
+
+      if (item.classList.contains("active")) {
+        content.style.maxHeight = content.scrollHeight + "px";
+      } else {
+        content.style.maxHeight = null;
+      }
+
+      updateButtonText(); // 🔹 Update button state after every click
+    });
+  });
+
+  // Expand/Collapse All toggle
+  expandBtn.addEventListener("click", () => {
+    const items = document.querySelectorAll(".accordion-item");
+
+    if (expandBtn.textContent === "Expand All") {
+      // Expand all
+      items.forEach((item) => {
+        const content = item.querySelector(".accordion-content");
+        item.classList.add("active");
+        content.style.maxHeight = content.scrollHeight + "px";
+      });
+      expandBtn.textContent = "Collapse All";
+      allExpanded = true;
+    } else {
+      // Collapse all
+      items.forEach((item) => {
+        const content = item.querySelector(".accordion-content");
+        item.classList.remove("active");
+        content.style.maxHeight = null;
+      });
+      expandBtn.textContent = "Expand All";
+      allExpanded = false;
+    }
+  });
+</script>
+  </body>
+</html>
